@@ -1,15 +1,15 @@
-import React from 'react';
-import HeroSection from '../components/HeroSection';
-// import EstimateSection from '../components/EstimateSection';
-import AboutUsSection from '../components/AboutUsSection';
-import ServicesSection from '../components/ServicesSection';
-import HowItWorksSection from '../components/HowItWorksSection';
+import type { Metadata } from 'next';
+import AboutUsSection from '@/components/AboutUsSection';
+import HeroSection from '@/components/HeroSection';
+import HowItWorksSection from '@/components/HowItWorksSection';
+import ServicesSection from '@/components/ServicesSection';
 
-const HomePage: React.FC = () => {
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+const HomePage = () => {
   return (
     <>
       <HeroSection />
-      {/* <EstimateSection /> */}
       <AboutUsSection />
       <ServicesSection />
       <HowItWorksSection />

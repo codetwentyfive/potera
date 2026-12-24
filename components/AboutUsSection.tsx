@@ -1,36 +1,40 @@
-import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
+import { CheckIcon } from './icons';
 
-const AboutUsSection: React.FC = () => {
+const promises = ['100% Zufriedenheit', 'Versichert und verlässlich', 'Qualitätsdienste'];
+
+const AboutUsSection = () => {
   return (
-    <section id="about" className="section bg-light-gray py-12 px-4">
-      <div className="container mx-auto flex flex-col md:flex-row items-center">
-        {/* Image */}
-        <div className="w-full md:w-1/2 flex justify-center animate-slide-in-left">
-          <Image src="/images/about-us.webp" alt="Über uns" width={500} height={400} className="rounded-lg shadow-lg" />
-        </div>
-        {/* Text Content */}
-        <div className="w-full md:w-1/2 mt-8 md:mt-0 md:pl-12 space-y-6 flex flex-col items-center animate-slide-in-right">
-          <h2 className="text-4xl font-bold text-center headline-right text-black">Wir sind anders in der Reinigungsbranche</h2>
-          <p className="text-center">
-            Bei Potera glauben wir daran, erstklassige Reinigungsdienste mit einer persönlichen Note zu liefern.<br /> Unser Team ist bestrebt, Ihre Räume zum Strahlen zu bringen und gleichzeitig die Kundenzufriedenheit zu gewährleisten.
+    <section id="about" className="section">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-2">
+        <Image
+          src="/images/about-us.jpg"
+          alt="Drei Reinigungskräfte im Gespräch in einem Büroflur"
+          width={1152}
+          height={928}
+          sizes="(min-width: 1024px) 536px, 100vw"
+          className="rounded-2xl shadow-lg"
+        />
+        <div>
+          <p className="eyebrow">Über uns</p>
+          <h2 className="text-3xl sm:text-4xl">Wir sind anders in der Reinigungsbranche</h2>
+          <p className="mt-6 text-lg leading-relaxed">
+            Bei Potera glauben wir daran, erstklassige Reinigungsdienste mit einer persönlichen Note
+            zu liefern. Unser Team ist bestrebt, Ihre Räume zum Strahlen zu bringen und gleichzeitig
+            die Kundenzufriedenheit zu gewährleisten.
           </p>
-          <ul className="space-y-4 flex flex-col">
-            <li className="flex items-center">
-              <Image src="/icons/check.svg" alt="Check" width={24} height={24} className="mr-2" />
-              100% Zufriedenheit
-            </li>
-            <li className="flex items-center">
-              <Image src="/icons/check.svg" alt="Check" width={24} height={24} className="mr-2" />
-              Versichert und gebunden
-            </li>
-            <li className="flex items-center">
-              <Image src="/icons/check.svg" alt="Check" width={24} height={24} className="mr-2" />
-              Qualitätsdienste
-            </li>
+          <ul className="mt-6 space-y-3">
+            {promises.map((promise) => (
+              <li key={promise} className="flex items-center gap-3 font-semibold text-brand-navy">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-tint text-brand-deep">
+                  <CheckIcon className="h-4 w-4" />
+                </span>
+                {promise}
+              </li>
+            ))}
           </ul>
-          <Link href="/about" className="btn btn-primary">
+          <Link href="/about" className="btn btn-secondary mt-8">
             Mehr erfahren
           </Link>
         </div>

@@ -1,46 +1,42 @@
-import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
+import { site } from '@/lib/site';
+import { ArrowRightIcon } from './icons';
 
-const HeroSection: React.FC = () => {
+const HeroSection = () => {
   return (
-    <section id="hero" className="relative flex items-center justify-center py-16 pt-18">
-      {/* Background Gradient */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 service-card-gradient animate-gradient"></div>
-      </div>
-      {/* Content */}
-      <div className="container mx-auto relative flex flex-col md:flex-row items-center justify-center px-4">
-        {/* Text Content */}
-        <div className="w-full md:w-1/2 text-center md:text-left p-4 space-y-6 animate-slide-in-left">
-          <h1 className="headline text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.3)]">
-            Über 25 Jahre Erfahrung im Reinigungs<br className="md:hidden" />service
+    <section id="hero" className="bg-brand-tint">
+      <div className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
+        <div className="motion-safe:animate-fade-up">
+          <p className="eyebrow">Reinigungsservice in {site.address.city} &amp; Umgebung</p>
+          <h1 className="text-4xl leading-tight sm:text-5xl">
+            Über {site.yearsOfExperience} Jahre Erfahrung im Reinigungs&shy;service
           </h1>
-          <p className="text-lg md:text-xl mb-6 text-white/95 drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">
-            Wir bieten professionelle Reinigungsdienste mit einem Fokus auf Qualität und Kundenzufriedenheit.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
+            Wir bieten professionelle Reinigungsdienste mit einem Fokus auf Qualität und
+            Kundenzufriedenheit.
           </p>
-          <div className="flex justify-center md:justify-start space-x-6">
-            <Link 
-              href="/contact" 
-              className="btn btn-primary font-bold"
-            >
-              Jetzt Buchen
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/contact" className="btn btn-primary">
+              Jetzt buchen
+              <ArrowRightIcon className="h-5 w-5" />
             </Link>
-            <Link 
-              href="/#services" 
-              className="btn btn-secondary font-bold"
-            >
-              Dienstleistungen Ansehen
+            <Link href="/#services" className="btn btn-secondary">
+              Dienstleistungen ansehen
             </Link>
           </div>
         </div>
-        <div className="mt-8 md:mt-0 flex justify-center items-center md:ml-2 animate-slide-in-right">
+        <div className="relative">
+          {/* Offset block in brand blue behind the photo */}
+          <div className="absolute -bottom-4 -right-4 hidden h-full w-full rounded-2xl bg-brand-sky sm:block" aria-hidden="true" />
           <Image
-            src="/images/cleaning-team.png"
-            alt="Cleaning Team"
-            width={500}
-            height={400}
-            className="rounded-lg shadow-xl"
+            src="/images/cleaning-team.jpg"
+            alt="Zwei Reinigungskräfte putzen Fenster und Boden in einer hellen Wohnung"
+            width={1152}
+            height={928}
+            priority
+            sizes="(min-width: 1024px) 536px, 100vw"
+            className="relative rounded-2xl shadow-xl"
           />
         </div>
       </div>

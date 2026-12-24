@@ -1,145 +1,123 @@
-"use client";
-
-import React, { useEffect, useRef, useState } from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
+import { CheckIcon } from '@/components/icons';
 
-const AboutPage: React.FC = () => {
-  const pictureWheelRef = useRef<HTMLDivElement>(null);
-  const [isAnimating, setIsAnimating] = useState(false);
+export const metadata: Metadata = {
+  title: 'Über uns',
+  description:
+    'Potera ist Ihr zuverlässiger Partner für professionelle Reinigungsdienstleistungen für Unternehmen und Privathaushalte in Kulmbach und Umgebung.',
+  alternates: { canonical: '/about' },
+};
 
-  useEffect(() => {
-    const currentRef = pictureWheelRef.current;
-    if (!currentRef) return;
+const values = ['Zuverlässig', 'Professionell', 'Qualität', 'Erfahren'];
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !isAnimating) {
-            currentRef.classList.add('animate-spin-wheel');
-            setIsAnimating(true);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
+const experiences = [
+  { company: 'Edeka', description: 'Langjährige Erfahrung in der Einzelhandelsreinigung' },
+  { company: 'Karstadt', description: 'Spezialisiert auf Kaufhausreinigung' },
+  { company: 'Kaufland', description: 'Professionelle Supermarktreinigung' },
+  { company: 'Aldi', description: 'Experten für Filialreinigung' },
+];
 
-    observer.observe(currentRef);
+const promises = [
+  {
+    title: 'Erprobte und professionelle Reinigung',
+    text: 'Wir garantieren Ihnen eine erstklassige Reinigungserfahrung. Unser Team besteht aus erfahrenen und professionellen Reinigungsexperten, die sich bemühen, Ihre Räume sauber und hygienisch zu halten.',
+  },
+  {
+    title: 'Qualitätsgarantie',
+    text: 'Wir sind stolz auf unsere Arbeit und garantieren Ihnen eine Reinigung von höchster Qualität. Wenn Sie nicht zufrieden sind, arbeiten wir mit Ihnen zusammen, um sicherzustellen, dass Ihre Anforderungen erfüllt werden.',
+  },
+  {
+    title: 'Verbindliche Dienstleistungen',
+    text: 'Wir bieten Ihnen verbindliche und zuverlässige Dienstleistungen an. Unser Team ist immer pünktlich und bereit, Ihre Reinigungsbedürfnisse zu erfüllen.',
+  },
+];
 
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, [isAnimating]);
-
-  const experiences = [
-    { company: 'Edeka', description: 'Langjährige Erfahrung in der Einzelhandelsreinigung' },
-    { company: 'Karstadt', description: 'Spezialisiert auf Kaufhausreinigung' },
-    { company: 'Kaufland', description: 'Professionelle Supermarktreinigung' },
-    { company: 'Aldi', description: 'Experten für Filialreinigung' },
-  ];
-
-  const wheelTexts = [
-    { text: 'Zuverlässig', color: '#2563eb' },
-    { text: 'Professionell', color: '#1d4ed8' },
-    { text: 'Qualität', color: '#1e40af' },
-    { text: 'Erfahren', color: '#1e3a8a' },
-  ];
-
+const AboutPage = () => {
   return (
-    <div className="container mx-auto py-16">
-      <section className="mb-16">
-        <h1 className="text-4xl font-bold mb-8 headline pl-2 font-montserrat">Über uns</h1>
-        <div className="flex flex-wrap items-center">
-          <div className="w-full lg:w-1/2 mb-8 lg:mb-0">
-            <p className="text-lg mb-4 font-opensans">
-              Potera ist Ihr zuverlässiger Partner für professionelle Reinigungsdienstleistungen. Seit unserer Gründung haben wir uns darauf spezialisiert, hochwertige Reinigungslösungen für Unternehmen und Privathaushalte anzubieten.
-            </p>
-            <p className="text-lg mb-4 font-opensans">
-              Unser engagiertes Team besteht aus erfahrenen Fachkräften, die mit modernsten Techniken und umweltfreundlichen Reinigungsmitteln arbeiten. Wir legen großen Wert auf Qualität, Zuverlässigkeit und Kundenzufriedenheit.
-            </p>
-            <p className="text-lg font-opensans">
-              Mit Potera entscheiden Sie sich für einen Partner, der Ihre individuellen Bedürfnisse versteht und maßgeschneiderte Lösungen anbietet. Lassen Sie uns gemeinsam für eine saubere und gesunde Umgebung sorgen.
-            </p>
-          </div>
-          <div className="w-full lg:w-1/2 flex justify-center">
-            <div ref={pictureWheelRef} className="relative w-64 h-64">
-              {wheelTexts.map((item, index) => (
-                <div
-                  key={index}
-                  className="absolute w-24 h-24 transition-all duration-300"
-                  style={{
-                    transform: `rotate(${(index - 1) * 90}deg) translateY(-100px)`,
-                    transformOrigin: 'center center',
-                  }}
+    <>
+      <section className="bg-brand-tint">
+        <div className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow">Über uns</p>
+            <h1 className="text-4xl leading-tight sm:text-5xl">Ihr Partner für saubere Räume</h1>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed">
+              <p>
+                Potera ist Ihr zuverlässiger Partner für professionelle Reinigungsdienstleistungen.
+                Seit unserer Gründung haben wir uns darauf spezialisiert, hochwertige
+                Reinigungslösungen für Unternehmen und Privathaushalte anzubieten.
+              </p>
+              <p>
+                Unser engagiertes Team besteht aus erfahrenen Fachkräften, die mit modernsten
+                Techniken und umweltfreundlichen Reinigungsmitteln arbeiten. Wir legen großen Wert
+                auf Qualität, Zuverlässigkeit und Kundenzufriedenheit.
+              </p>
+              <p>
+                Mit Potera entscheiden Sie sich für einen Partner, der Ihre individuellen
+                Bedürfnisse versteht und maßgeschneiderte Lösungen anbietet. Lassen Sie uns
+                gemeinsam für eine saubere und gesunde Umgebung sorgen.
+              </p>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-3">
+              {values.map((value) => (
+                <li
+                  key={value}
+                  className="rounded-full bg-white px-4 py-2 font-display text-sm font-semibold text-brand-navy shadow-sm"
                 >
-                  <div
-                    className="w-full h-full rounded-lg flex items-center justify-center shadow-lg"
-                    style={{ backgroundColor: item.color }}
-                  >
-                    <p className="text-white text-center font-montserrat font-semibold">
-                      {item.text}
-                    </p>
-                  </div>
-                </div>
+                  {value}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
+          <Image
+            src="/images/about-us.jpg"
+            alt="Drei Reinigungskräfte im Gespräch in einem Büroflur"
+            width={1152}
+            height={928}
+            priority
+            sizes="(min-width: 1024px) 536px, 100vw"
+            className="rounded-2xl shadow-xl"
+          />
         </div>
       </section>
 
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold mb-8 headline pl-2 font-montserrat">Unsere Erfahrungen</h2>
-        <div className="relative">
-          {experiences.map((exp, index) => (
-            <div key={index} className="mb-8 flex">
-              <div className="w-24 text-right mr-4">
-              </div>
-              <div className="w-px bg-blue-500 relative">
-                <div className="absolute w-3 h-3 bg-blue-500 rounded-full -left-1 top-1.5"></div>
-              </div>
-              <div className="flex-grow pl-4">
-                <h3 className="text-xl font-semibold font-montserrat">{exp.company}</h3>
-                <p className="text-gray-600 font-opensans">{exp.description}</p>
-              </div>
-            </div>
-          ))}
+      <section className="section">
+        <div className="container-page">
+          <p className="eyebrow">Referenzen</p>
+          <h2 className="text-3xl sm:text-4xl">Unsere Erfahrungen</h2>
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {experiences.map((experience) => (
+              <li key={experience.company} className="border-l-4 border-brand-sky pl-5">
+                <h3 className="text-xl">{experience.company}</h3>
+                <p className="mt-2 leading-relaxed">{experience.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section>
-        <h2 className="text-3xl font-bold mb-8 headline pl-2 font-montserrat">Unser Versprechen</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="font-semibold mb-4 flex items-center font-montserrat">
-              <Image src="/icons/check-red.svg" alt="Check" width={24} height={24} className="mr-2" />
-              Erprobte und professionelle Reinigung
-            </h3>
-            <p className="text-gray-700 font-opensans">
-              Wir garantieren Ihnen eine erstklassige Reinigungserfahrung. Unser Team besteht aus erfahrenen und professionellen Reinigungsexperten, die sich bemühen, Ihre Räume sauber und hygienisch zu halten.
-            </p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="font-semibold mb-4 flex items-center font-montserrat">
-              <Image src="/icons/check-red.svg" alt="Check" width={24} height={24} className="mr-2" />
-              Qualitätsgarantie
-            </h3>
-            <p className="text-gray-700 font-opensans">
-              Wir sind stolz auf unsere Arbeit und garantieren Ihnen eine Reinigung von höchster Qualität. Wenn Sie nicht zufrieden sind, arbeiten wir mit Ihnen zusammen, um sicherzustellen, dass Ihre Anforderungen erfüllt werden.
-            </p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="font-semibold mb-4 flex items-center font-montserrat">
-              <Image src="/icons/check-red.svg" alt="Check" width={24} height={24} className="mr-2" />
-              Verbindliche Dienstleistungen
-            </h3>
-            <p className="text-gray-700 font-opensans">
-              Wir bieten Ihnen verbindliche und zuverlässige Dienstleistungen an. Unser Team ist immer pünktlich und bereit, Ihre Reinigungsbedürfnisse zu erfüllen.
-            </p>
-          </div>
+      <section className="section bg-slate-50">
+        <div className="container-page">
+          <p className="eyebrow">Versprechen</p>
+          <h2 className="text-3xl sm:text-4xl">Unser Versprechen</h2>
+          <ul className="mt-12 grid gap-6 md:grid-cols-3">
+            {promises.map((promise) => (
+              <li key={promise.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-tint text-brand-deep">
+                  <CheckIcon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-5 text-xl">{promise.title}</h3>
+                <p className="mt-3 leading-relaxed">{promise.text}</p>
+              </li>
+            ))}
+          </ul>
+          <Link href="/contact" className="btn btn-primary mt-12">
+            Kontakt aufnehmen
+          </Link>
         </div>
       </section>
-    </div>
+    </>
   );
 };
 

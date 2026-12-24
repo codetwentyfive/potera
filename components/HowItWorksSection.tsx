@@ -1,6 +1,3 @@
-import React from 'react';
-import Image from 'next/image';
-
 const steps = [
   {
     title: 'Buchen',
@@ -14,29 +11,35 @@ const steps = [
   },
   {
     title: 'Sie entspannen',
-    description: 'Lehnen Sie sich zurück und entspannen Sie sich. Genießen Sie Ihr strahlendes Zuhause!',
+    description:
+      'Lehnen Sie sich zurück und entspannen Sie sich. Genießen Sie Ihr strahlendes Zuhause!',
     icon: '/icons/you-relax.svg',
   },
 ];
 
-const HowItWorksSection: React.FC = () => {
+const HowItWorksSection = () => {
   return (
-    <section className="section w-full py-12 bg-light-gray border-4"> 
-      <div className="container mx-auto text-center">
-        <h2 className="text-4xl font-bold mb-12">So funktioniert es</h2>
-        <div className="flex flex-col md:flex-row justify-center items-start md:space-x-12 px-6">
+    <section id="ablauf" className="section">
+      <div className="container-page">
+        <p className="eyebrow">Ablauf</p>
+        <h2 className="text-3xl sm:text-4xl">So funktioniert es</h2>
+        <ol className="mt-12 grid gap-10 md:grid-cols-3">
           {steps.map((step, index) => (
-            <div key={step.title} className="flex-1 mb-8 md:mb-0">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="w-24 h-24">
-                  <Image src={step.icon} alt={step.title} width={96} height={96} />
-                </div>
-                <h3 className="text-2xl font-semibold">{`${index + 1}. ${step.title}`}</h3>
-                <p className="text-gray-700 max-w-xs">{step.description}</p>
-              </div>
-            </div>
+            <li key={step.title} className="relative rounded-2xl bg-brand-tint p-8">
+              <span className="absolute -top-5 left-8 flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy font-display font-bold text-white">
+                {index + 1}
+              </span>
+              {/* Single-colour icon file used as a mask so it takes the brand colour. */}
+              <span
+                aria-hidden="true"
+                className="block h-16 w-16 bg-brand-navy [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
+                style={{ maskImage: `url(${step.icon})`, WebkitMaskImage: `url(${step.icon})` }}
+              />
+              <h3 className="mt-5 text-xl">{step.title}</h3>
+              <p className="mt-3 leading-relaxed">{step.description}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

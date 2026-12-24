@@ -1,36 +1,20 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { site } from '@/lib/site';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.poterareinigung.de';
-  
-  // Core pages
-  const routes = [
-    '',
-    '/about',
-    '/services',
-    '/contact',
-    '/privacy',
-    '/terms',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: route === '' ? 1 : 0.8,
+// Only routes that exist. Add new pages here when they are built.
+const routes = [
+  { path: '', priority: 1 },
+  { path: '/about', priority: 0.8 },
+  { path: '/contact', priority: 0.8 },
+  { path: '/privacy', priority: 0.3 },
+  { path: '/terms', priority: 0.3 },
+];
+
+const sitemap = (): MetadataRoute.Sitemap =>
+  routes.map((route) => ({
+    url: `${site.url}${route.path}`,
+    changeFrequency: 'monthly',
+    priority: route.priority,
   }));
 
-  // Service area pages
-  const serviceAreas = [
-    'kulmbach',
-    'bayreuth',
-    'bamberg',
-    'kronach',
-    'hof',
-  ].map((area) => ({
-    url: `${baseUrl}/services/${area}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }));
-
-  return [...routes, ...serviceAreas];
-} 
+export default sitemap;

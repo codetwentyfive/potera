@@ -1,223 +1,113 @@
-"use client";
-
-import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import Modal from '../../components/Modal';
+import ContactForm from '@/components/ContactForm';
+import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from '@/components/icons';
+import { site } from '@/lib/site';
 
-const ContactPage: React.FC = () => {
-  // Form state
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
+export const metadata: Metadata = {
+  title: 'Kontakt',
+  description:
+    'Kontaktieren Sie Potera Reinigungsdienste in Kulmbach: per Kontaktformular, Telefon oder E-Mail.',
+  alternates: { canonical: '/contact' },
+};
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false); // State for success modal
-
-  // Handle form submission
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        setSubmitStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-        setIsModalOpen(true); // Open success modal
-      } else {
-        setSubmitStatus('error');
-      }
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
+const ContactPage = () => {
   return (
-    <section
-      className="container  mx-auto py-16"
-      style={{
-        background: 'linear-gradient(to left, rgba(255, 255, 255, 0.0), rgba(0, 0, 0, 0.8)), url(/images/bg-contact.jpg)', // Gradient with background image
-        backgroundSize: 'cover', // Cover the entire section
-        backgroundPosition: 'center', // Center the image
-      }}
-    >
-      <div className="flex flex-wrap justify-center items-center ">
-        {/* Left Column */}
-        <div className="w-full lg:w-1/2 px-4">
-          {/* Headline */}
-          <div className=" headline pl-2 mb-8">
-            <h1 className="text-4xl font-bold text-white">Kontaktieren Sie uns</h1>
-          </div>
-
-          {/* Subheadline Text */}
-          <div className="mb-6 bg-white/10 backdrop-blur-md p-4 rounded-lg">
-            <p className='text-white  '>
-              Haben Sie Fragen zu unserem Angebot? <br />Wir sind gerne für
-              Sie da. <br /> Füllen Sie einfach das Kontaktformular aus, und wir
-              setzen uns zeitnah mit Ihnen in Verbindung. <br /> Natürlich
-              können Sie uns auch telefonisch erreichen oder Sie
-              besuchen uns direkt vor Ort <br /> – wir freuen uns auf Sie!
-            </p>
-          </div>
-
-          {/* Office Hours */}
-          <div className="mb-8 text-white">
-            <div className="font-bold headline pl-2">Bürozeiten:</div>
-            <div className="flex mt-1 ">
-              <ul className="mr-8">
-                <li>Mo – Do.</li>
-                <li>Freitag</li>
-                <li>Sa – So.</li>
-              </ul>
-              <ul>
-                <li>8:00 – 15:30</li>
-                <li>8:00 – 13:30</li>
-                <li>Geschlossen</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Contact Info */}
-          <div className="flex flex-col mb-8">
-            <p className="mr-8 mb-4 text-white">
-              <a className="flex items-center" href="tel:+4917632747881">
-                <Image src="/icons/mobile.svg" alt="Mobile" width={20} height={20} className="mr-2 invert" />
-                +49 176 3274 7881
-              </a>
-              <a className="flex items-center" href="tel:+4992213950562">
-                <Image src="/icons/phone.svg" alt="Phone" width={20} height={20} className="mr-2 invert" />
-                +49 9221 39 50562
-              </a>
-            </p>
-            <p className="mb-4">
-              <a className="flex items-center text-white" href="mailto:kontakt@poterareinigung.de">
-                <Image src="/icons/envelope.svg" alt="Email" width={20} height={20} className="mr-2 invert" />
-                kontakt@poterareinigung.de
-              </a>
-            </p>
-          </div>
-
-          {/* Contact Form */}
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            {/* Name Field */}
-            <div>
-              <label className="block mb-2 text-sm font-medium text-white">Name</label>
-              <input
-                type="text"
-                className="w-full border border-gray-300 p-3 rounded"
-                placeholder="Ihr Name"
-                required
-                value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
-              />
-            </div>
-
-            {/* Email Field */}
-            <div>
-              <label className="block mb-2 text-sm font-medium text-white">Email</label>
-              <input
-                type="email"
-                className="w-full border border-gray-300 p-3 rounded"
-                placeholder="Ihre Email"
-                required
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-              />
-            </div>
-
-            {/* Message Field */}
-            <div>
-              <label className="block mb-2 text-sm font-medium text-white">Nachricht</label>
-              <textarea
-                className="w-full border border-gray-300 p-3 rounded"
-                placeholder="Ihre Nachricht"
-                rows={4}
-                required
-                value={formData.message}
-                onChange={(e) =>
-                  setFormData({ ...formData, message: e.target.value })
-                }
-              ></textarea>
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="w-full bg-blue-600 text-white p-3 rounded hover:bg-blue-700 disabled:opacity-50"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? 'Wird gesendet...' : 'Nachricht abschicken'}
-            </button>
-          </form>
+    <>
+      <section className="bg-brand-tint">
+        <div className="container-page py-14 sm:py-20">
+          <p className="eyebrow">Kontakt</p>
+          <h1 className="text-4xl leading-tight sm:text-5xl">Kontaktieren Sie uns</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed">
+            Haben Sie Fragen zu unserem Angebot? Wir sind gerne für Sie da. Füllen Sie einfach das
+            Kontaktformular aus, und wir setzen uns zeitnah mit Ihnen in Verbindung. Natürlich
+            können Sie uns auch telefonisch erreichen oder Sie besuchen uns direkt vor Ort – wir
+            freuen uns auf Sie!
+          </p>
         </div>
+      </section>
 
-        {/* Right Column */}
-        <div className="w-full lg:w-1/2 px-4 mt-8 lg:mt-0">
-          <div>
+      <section className="section">
+        <div className="container-page grid gap-14 lg:grid-cols-5">
+          <div className="lg:col-span-3">
+            <h2 className="text-2xl sm:text-3xl">Schreiben Sie uns</h2>
+            <div className="mt-8">
+              <ContactForm />
+            </div>
+          </div>
+
+          <aside className="space-y-8 lg:col-span-2">
             <Image
-              src="/images/secretary.jpg"
-              alt="Kontakt Bild"
-              width={600} 
-              height={400} 
-              className="w-full h-auto rounded"
+              src="/images/contact.jpg"
+              alt="Reinigungswagen mit blauen Mikrofasertüchern in einem hellen Büroflur"
+              width={1200}
+              height={896}
+              sizes="(min-width: 1024px) 420px, 100vw"
+              className="rounded-2xl shadow-lg"
             />
-          </div>
-        </div>
-        
-      </div>
-      
-      {/* Location Section */}
-      <div className="text-center mt-8">
-        <div className="flex items-center justify-center mt-2">
-          <i className="fas fa-map-marker-alt text-yellow-400 mr-2"></i>
-          <h2 className="text-xl font-bold text-white ">Blumenstraße. 5,<br className="md:hidden" /> 95326 Kulmbach, Deutschland</h2>
-        </div>
-        <a
-          href="https://www.google.com/maps/search/?api=1&query=Blumenstraße+5,+95326+Kulmbach,+Germany"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-400 hover:underline mt-2 inline-block"
-        >
-          In Google Maps öffnen
-        </a>
-      </div>
 
-      {/* Success Modal */}
-      <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title="Erfolg"
-      >
-        <p className="text-green-500">Ihre Nachricht wurde erfolgreich gesendet!</p>
-      </Modal>
+            <div>
+              <h2 className="text-xl">So erreichen Sie uns</h2>
+              <ul className="mt-4 space-y-3">
+                {site.phones.map((phone) => (
+                  <li key={phone.href}>
+                    <a href={phone.href} className="flex items-center gap-3 font-semibold text-brand-navy hover:text-brand-deep">
+                      <PhoneIcon className="h-5 w-5 shrink-0 text-brand-deep" />
+                      <span className="sr-only">{phone.label}: </span>
+                      {phone.display}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="flex items-center gap-3 break-all font-semibold text-brand-navy hover:text-brand-deep"
+                  >
+                    <MailIcon className="h-5 w-5 shrink-0 text-brand-deep" />
+                    {site.email}
+                  </a>
+                </li>
+              </ul>
+            </div>
 
-      {/* Error Modal */}
-      <Modal
-        isOpen={submitStatus === 'error'}
-        onClose={() => setSubmitStatus(null)}
-        title="Fehler"
-      >
-        <p className="text-red-500">Es gab einen Fehler beim Senden Ihrer Nachricht. Bitte versuchen Sie es später erneut.</p>
-      </Modal>
-    </section>
+            <div>
+              <h2 className="flex items-center gap-3 text-xl">
+                <ClockIcon className="h-5 w-5 text-brand-deep" />
+                Bürozeiten
+              </h2>
+              <dl className="mt-4 space-y-2">
+                {site.hours.map((entry) => (
+                  <div key={entry.days} className="flex justify-between gap-4 border-b border-slate-100 pb-2">
+                    <dt>{entry.days}</dt>
+                    <dd className="font-semibold text-brand-navy">{entry.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div>
+              <h2 className="flex items-center gap-3 text-xl">
+                <MapPinIcon className="h-5 w-5 text-brand-deep" />
+                Adresse
+              </h2>
+              <address className="mt-4 not-italic leading-relaxed">
+                {site.address.street}
+                <br />
+                {site.address.postalCode} {site.address.city}, Deutschland
+              </address>
+              <a
+                href={site.address.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block font-semibold text-brand-deep underline underline-offset-2 hover:text-brand-navy"
+              >
+                In Google Maps öffnen
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </>
   );
 };
 

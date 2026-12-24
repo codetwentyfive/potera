@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Potera Reinigungsdienste
 
-## Getting Started
+Website of Potera Reinigungsdienste, Kulmbach: https://www.poterareinigung.de
 
-First, run the development server:
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS. Deployed on Vercel.
+
+## Development
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in the SMTP account for the contact form
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server at http://localhost:3000 |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check |
+| `npm run images` | Rebuilds `public/images/*.jpg`, the social preview and the favicons |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | Content |
+|---|---|
+| `lib/site.ts` | Company facts: phone numbers, address, office hours, services, navigation. Change them here, not in components. |
+| `lib/contact.ts` | Contact form validation, HTML escaping and the rate limiter |
+| `app/api/contact/route.ts` | Contact endpoint, sends mail via SMTP |
+| `components/` | Header, footer, page sections, contact form, icons |
+| `assets/photos/` | Photo originals; `npm run images` writes the web versions |
+| `next.config.mjs` | Security headers and Content-Security-Policy |
 
-## Learn More
+## Contact form
 
-To learn more about Next.js, take a look at the following resources:
+The endpoint validates and length-limits every field, escapes the values in the HTML mail, ignores
+submissions that fill the hidden honeypot field and allows five requests per hour per IP address.
+The rate limit is kept in memory per server instance, so it slows abuse down but is not a global quota.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Without `SMTP_HOST`, `SMTP_USER` and `SMTP_PASS` the endpoint answers 503 and logs the reason.

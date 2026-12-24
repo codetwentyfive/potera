@@ -1,121 +1,64 @@
 import './globals.css';
-import '@fortawesome/fontawesome-svg-core/styles.css';
-import { config } from '@fortawesome/fontawesome-svg-core';
-import './lib/fontawesome';
-import type { Metadata } from 'next';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import JsonLd from './components/JsonLd';
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
 import { Montserrat, Open_Sans } from 'next/font/google';
-import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
+import { Analytics } from '@vercel/analytics/react';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import JsonLd from '@/components/JsonLd';
+import { site } from '@/lib/site';
 
-// Initialize fonts
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-montserrat',
-});
+const montserrat = Montserrat({ subsets: ['latin'], display: 'swap', variable: '--font-montserrat' });
+const openSans = Open_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-opensans' });
 
-const openSans = Open_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-opensans',
-});
-
-// Prevent Font Awesome from automatically adding CSS
-config.autoAddCss = false;
+const description = `Ihr zuverlässiger Reinigungsservice in Kulmbach, Bayreuth und Umgebung. Unterhaltsreinigung, Büroreinigung, Fassadenreinigung und Grundreinigung mit über ${site.yearsOfExperience} Jahren Erfahrung.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.poterareinigung.de'),
-  title: 'Potera Reinigungsdienste | Professionelle Reinigung in Kulmbach & Umgebung',
-  description: 'Ihr zuverlässiger Reinigungsservice in Kulmbach, Bayreuth und Umgebung. Professionelle Gebäudereinigung, Büroreinigung und Haushaltsreinigung mit über 10 Jahren Erfahrung. Tätig in Neuenmarkt, Burgkunstadt, Lichtenfels, Kronach und weiteren Standorten.',
-  keywords: [
-    'Reinigungsdienst Kulmbach',
-    'Gebäudereinigung Bayreuth',
-    'Reinigungsservice Oberfranken',
-    'Büroreinigung Kulmbach',
-    'Hausreinigung Bayreuth',
-    'Reinigungsfirma Kulmbach',
-    'Unterhaltsreinigung Oberfranken',
-    'Grundreinigung Kulmbach',
-    'Fensterreinigung Bayreuth',
-    'Teppichreinigung Oberfranken',
-    'Gebäudereinigung Neuenmarkt',
-    'Reinigungsfirma Burgkunstadt',
-    'Reinigungsservice Lichtenfels',
-    'Gebäudereinigung Kronach',
-    'Büroreinigung Neuenmarkt',
-    'Hausreinigung Burgkunstadt',
-    'Unterhaltsreinigung Lichtenfels',
-    'Reinigungsdienst Kronach'
-  ],
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} | Professionelle Reinigung in Kulmbach & Umgebung`,
+    template: `%s | ${site.name}`,
+  },
+  description,
   openGraph: {
-    title: 'Potera Reinigungsdienste | Professionelle Reinigung in Kulmbach',
-    description: 'Professionelle Reinigungsdienstleistungen in Kulmbach, Bayreuth, Neuenmarkt, Burgkunstadt, Lichtenfels, Kronach und Umgebung. Qualität und Zuverlässigkeit seit über 10 Jahren.',
+    title: `${site.name} | Professionelle Reinigung in Kulmbach`,
+    description,
+    siteName: site.name,
     locale: 'de_DE',
     type: 'website',
-    siteName: 'Potera Reinigungsdienste',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Potera Reinigungsdienste - Professionelle Reinigung in Kulmbach und Umgebung',
+        alt: 'Zwei Reinigungskräfte bei der Arbeit in einer hellen Wohnung',
       },
     ],
   },
-  alternates: {
-    canonical: 'https://www.poterareinigung.de',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: 'your-google-verification-code',
-  },
-  icons: {
-    icon: [
-      {
-        url: '/images/logo.svg',
-        type: 'image/svg+xml',
-      },
-      {
-        url: '/favicon.ico',
-        sizes: 'any',
-      },
-    ],
-    apple: {
-      url: '/images/logo.svg',
-      type: 'image/svg+xml',
-    },
+  other: {
+    'geo.region': 'DE-BY',
+    'geo.placename': site.address.city,
+    'geo.position': `${site.address.latitude};${site.address.longitude}`,
   },
 };
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+export const viewport: Viewport = { themeColor: '#091c44' };
+
+const RootLayout = ({ children }: { children: ReactNode }) => {
   return (
     <html lang="de" className={`${montserrat.variable} ${openSans.variable}`}>
-      <head>
-        <meta name="geo.region" content="DE-BY" />
-        <meta name="geo.placename" content="Kulmbach" />
-        <meta name="geo.position" content="50.1020;11.4478" />
-        <meta name="ICBM" content="50.1020, 11.4478" />
-      </head>
       <body>
+        <a
+          href="#inhalt"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand-navy"
+        >
+          Zum Inhalt springen
+        </a>
         <JsonLd />
         <Header />
-        <main className="container mx-auto px-4 pt-20" aria-label="Main Content">
-          {children}
-        </main>
+        <main id="inhalt">{children}</main>
         <Footer />
-        <VercelAnalytics />
+        <Analytics />
       </body>
     </html>
   );
